@@ -64,6 +64,22 @@ This document describes the production and development crash scenarios for Not E
       - Suspected mods: Not Enough Crashes Test Mod (nec_testmod) (may contain ignored mods)
       - No information is repeated.
       - System details are present.
+
+### Client Crash During Slow Integrated Server Shutdown [Fabric-Only]
+- In the game config folder, have a file named `nec_test_mode.txt` with the content `slow_server_shutdown`.
+- Start a fresh client process and open a Minecraft world.
+- Press the right square bracket key.
+- While the test fixture delays integrated-server shutdown for five seconds, verify:
+  - Minecraft's saving screen ("Saving world" in English) appears instead of leaving the last world frame, a blank screen, or a moving camera visible.
+  - The mouse is released and player/camera input is no longer processed.
+- After the delayed shutdown completes, verify:
+  - The Not Enough Crashes crash screen appears.
+  - The generated report has a `-client` ending.
+  - `Test Unreported Game Loop Crash` is present.
+  - Client Crashes Since Restart: 1
+  - Integrated Server Crashes Since Restart: 0
+- Click 'Back to title screen', re-enter the same world, and verify the game works normally.
+
 ### Client Reported Crashes
 - In the game config folder, have the file named `nec_test_mode.txt` be empty or non-existent.
 - Open a Minecraft world.

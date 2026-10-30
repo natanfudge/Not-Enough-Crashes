@@ -3,7 +3,6 @@ package fudge.notenoughcrashes.mixinhandlers;
 import fudge.notenoughcrashes.NotEnoughCrashes;
 import fudge.notenoughcrashes.config.NecConfig;
 import fudge.notenoughcrashes.gui.CrashScreen;
-import fudge.notenoughcrashes.patches.MinecraftClientAccess;
 import fudge.notenoughcrashes.stacktrace.CrashUtils;
 import fudge.notenoughcrashes.utils.GlUtil;
 import fudge.notenoughcrashes.utils.NecLocalization;
@@ -11,11 +10,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.CrashReport;
-import net.minecraft.util.profiling.metrics.profiling.InactiveMetricsRecorder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import java.util.Queue;
 
 public class InGameCatcher {
     private static final Logger LOGGER = LogManager.getLogger(NotEnoughCrashes.NAME + " In Game Crashes");
@@ -54,19 +50,8 @@ public class InGameCatcher {
 
     }
 
-    // Sometimes the game fails to reset this so we make sure it happens ourselves
     private static void resetCriticalGameState() {
-        Minecraft client = getClient();
-        // Turn off profiler because it will crash the game if the world is closed
-        if (((MinecraftClientAccess) client).getRecorder().isRecording()) {
-            ((MinecraftClientAccess) client).getRecorder().cancel();
-            ((MinecraftClientAccess) client).setRecorder(InactiveMetricsRecorder.INSTANCE);
-        }
-        client.player = null;
-        client.level = null;
-
-        var server = client.getSingleplayerServer();
-        if (server != null) server.halt(true);
+        getClient().disconnectWithSavingScreen();
     }
 
     private static void resetModState() {
