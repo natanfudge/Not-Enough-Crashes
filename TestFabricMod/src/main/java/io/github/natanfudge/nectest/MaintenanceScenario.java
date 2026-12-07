@@ -45,6 +45,14 @@ public final class MaintenanceScenario {
         watchdog.start();
     }
 
+    private static boolean isCrashScreen(Minecraft client) {
+        return client.gui.screen() != null && client.gui.screen().getClass().getSimpleName().equals("CrashScreen");
+    }
+
+    public static boolean isRunning() {
+        return mode != null && mode.startsWith("maintenance_");
+    }
+
     public static void recordStart() {
         starts++;
         System.out.println("NEC_TEST lifecycle starts=" + starts);
@@ -98,7 +106,8 @@ public final class MaintenanceScenario {
             }
             if (mode.equals("maintenance_stack")) throw new StackOverflowError("NEC test stack overflow");
             throw new NecTestCrash("NEC maintenance crash");
-        } else if (phase == 2 && ticks > 40) {
+        } else if (phase == 2 && ticks > 40 && (isCrashScreen(client) || ticks > 200)) {
+            // a server crash report can take a few seconds to build, so the crash screen gets up to 10 seconds to appear
             String screen = client.gui.screen() == null ? "null" : client.gui.screen().getClass().getSimpleName();
             System.out.println("NEC_TEST recovered screen=" + screen + " starts=" + starts
                     + " connection=" + (client.getConnection() != null) + " world=" + (client.level != null)
@@ -121,7 +130,9 @@ public final class MaintenanceScenario {
                 boolean found = false;
                 for (var child : parent.children()) {
                     if (child instanceof net.minecraft.client.gui.components.PlainTextButton button
-                            && button.active && button.getMessage().getString().contains("Not Enough Crashes Test")) {
+                            // labels are cut to fit when several mods are suspected, so match a prefix of the name
+                            && button.active && !button.getMessage().getString().isEmpty()
+                            && "Not Enough Crashes Test Mod".startsWith(button.getMessage().getString())) {
                         button.onPress(null);
                         found = client.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmLinkScreen;
                         break;

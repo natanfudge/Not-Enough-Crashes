@@ -1,3 +1,7 @@
+### 4.5.1+26.4-rc-1
+- Ported to Minecraft 26.4-rc-1 (Fabric only; NeoForge will follow once it supports 26.4).
+- Fixed the config screen's footer separator texture.
+
 ### 4.5.1+26.3
 - Clear handled delayed crash reports before disconnecting, so server or worker crashes (including update-suppression stack overflows) do not crash recovery again.
 - Preserve different pending crash reports and continue in the existing game loop without repeating startup events.

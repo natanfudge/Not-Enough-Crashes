@@ -62,5 +62,5 @@ subprojects {
 tasks.register('publishAll') {
     group = "upload"
     dependsOn("fabric:publishFabric")
-    dependsOn("neoforge:publishNeoForge")
+    if (findProject(":neoforge") != null) dependsOn("neoforge:publishNeoForge")
 }

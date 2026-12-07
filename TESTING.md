@@ -99,9 +99,9 @@ This document describes the production and development crash scenarios for Not E
 - Verify the game is working fine.
 
 
-## Automated 26.3 maintenance scenarios
+## Automated maintenance scenarios
 
-Build with `gradlew.bat :common:test :fabric:build :neoforge:build :TestFabricMod:build`. Use an isolated game directory with Fabric API and the Fabric fixture installed. Write one of these values to `config/nec_test_mode.txt`, then start a fresh client:
+Build with `gradlew.bat :common:test :fabric:build :neoforge:build :TestFabricMod:build` (omit `:neoforge:build` while NeoForge is excluded from `settings.gradle`). Use an isolated game directory with Fabric API and the Fabric fixture installed. Write one of these values to `config/nec_test_mode.txt`, then start a fresh client:
 
 | Mode | Check |
 | --- | --- |
@@ -123,6 +123,8 @@ Build with `gradlew.bat :common:test :fabric:build :neoforge:build :TestFabricMo
 | `maintenance_quit` | Start and exit without a crash. |
 
 Successful scenarios print `NEC_TEST PASS`; failure or a 180-second timeout prints `NEC_TEST FAIL`. Screenshots are saved under `screenshots/`. Check both markers and process exit status. `maintenance_stack` simulates the throwable type; it does not exhaust native thread stack space.
+
+The fixture does not grab the mouse during scenarios, so the cursor stays usable while they run. Set `pauseOnLostFocus:false` in `options.txt`; otherwise focusing another window pauses the integrated server and scenarios time out. Dev clients (`runClient`) exit non-zero with a "Client shutdown from post-main" watchdog report caused by the dev runtime's thread pools, so rely on the `NEC_TEST` markers there.
 
 For NeoForge, build `:neoforge:testmodJar` and install `neoforge/build/libs/nec-neoforge-test-fixture-1.0.0.jar` in the test client's mods folder. It shares the same scenarios except Fabric initialization tests and `maintenance_server`. Test fixtures are excluded from the published jars. `TestForgeMod` is historical and is not used for 26.3.
 

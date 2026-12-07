@@ -25,9 +25,10 @@ shadow = "9.6.1"
 minecraft = "26.4-rc-1"
 
 # CurseForge & Modrinth MC overrides (or "mc" to use the main version)
-overrides_curseforge = "mc"
+# CurseForge lists 26.4 prereleases only as "26.4-snapshot"
+overrides_curseforge = "26.4-snapshot"
 overrides_modrinth = "mc"
-release_type = "release"
+release_type = "beta"
 
 # Mods & Libraries
 fabric_loader = "0.19.5"
