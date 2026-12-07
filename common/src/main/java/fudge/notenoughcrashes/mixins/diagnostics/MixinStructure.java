@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.CrashReport;
 import net.minecraft.ReportedException;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.biome.*;
@@ -17,11 +17,11 @@ import java.util.function.Predicate;
 @Mixin(Structure.class)
 public class MixinStructure {
     @WrapMethod(method = "generate")
-    private StructureStart describeStructure(Holder<Structure> selected, ResourceKey<Level> dimension, RegistryAccess registries,
+    private StructureStart describeStructure(Holder<Structure> selected, ResourceKey<Level> dimension, HolderGetter.Provider registries,
             ChunkGenerator generator, BiomeSource biomes, Climate.Sampler climate, RandomState random,
-            StructureTemplateManager templates, long seed, ChunkPos chunk, int references, LevelHeightAccessor height,
+            StructureTemplateManager templates, long seed, ChunkPos chunk, LevelHeightAccessor height,
             Predicate<Holder<Biome>> validBiome, Operation<StructureStart> original) {
-        try { return original.call(selected, dimension, registries, generator, biomes, climate, random, templates, seed, chunk, references, height, validBiome); }
+        try { return original.call(selected, dimension, registries, generator, biomes, climate, random, templates, seed, chunk, height, validBiome); }
         catch (Exception failure) {
             CrashReport report = CrashReport.forThrowable(failure, "Generating structure");
             var category = report.addCategory("World generation structure");

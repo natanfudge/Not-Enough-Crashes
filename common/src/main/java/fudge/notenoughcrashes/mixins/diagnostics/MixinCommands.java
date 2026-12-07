@@ -6,5 +6,5 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Commands.class)
 public class MixinCommands {
     @ModifyExpressionValue(method = "performCommand", at = @At(value = "INVOKE", target = "Lorg/slf4j/Logger;isDebugEnabled()Z"))
-    private boolean logCommandExceptions(boolean enabled) { return true; }
+    private static boolean logCommandExceptions(boolean enabled) { return true; }
 }

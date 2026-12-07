@@ -15,6 +15,7 @@ rootProject.name = 'notenoughcrashes'
 
 include 'common'
 include 'fabric'
-include 'neoforge'
+// no NeoForge build for 26.4 exists yet
+//include 'neoforge'
 include 'TestFabricMod'
 enableFeaturePreview "STABLE_CONFIGURATION_CACHE"

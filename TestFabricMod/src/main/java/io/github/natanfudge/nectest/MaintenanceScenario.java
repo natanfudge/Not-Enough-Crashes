@@ -90,7 +90,7 @@ public final class MaintenanceScenario {
             }
             if (mode.equals("maintenance_screen")) {
                 client.gui.setScreen(new net.minecraft.client.gui.screens.Screen(Component.literal("NEC failing screen")) {
-                    @Override public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+                    @Override public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
                         throw new NecTestCrash("NEC repeatedly failing custom screen");
                     }
                 });

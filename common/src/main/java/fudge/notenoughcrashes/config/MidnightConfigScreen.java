@@ -17,7 +17,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -57,7 +56,7 @@ public class MidnightConfigScreen extends Screen {
                 if (!Language.getInstance().has(name) && tabId.equals("default"))
                     name = translationPrefix + "title";
                 if (!tabs.containsKey(name)) {
-                    info.tab = new GridLayoutTab(Component.translatable(name));
+                    info.tab = new GridLayoutTab();
                     tabs.put(name, info.tab);
                 } else info.tab = tabs.get(name);
             }
@@ -147,9 +146,9 @@ public class MidnightConfigScreen extends Screen {
 
     private TabNavigationBar createTabNavigation() {
         TabNavigationBar.Builder builder = TabNavigationBar.builder(tabManager, 0, 0, this.width, 24);
-        tabs.values().forEach(tab -> builder.addTab(new TabButton(tabManager, tab, 0, 24) {
+        tabs.forEach((name, tab) -> builder.addTab(new TabButton(tabManager, tab, 0, 24, Component.translatable(name)) {
             @Override
-            protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+            protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
                 context.centeredText(font, getMessage(), getX() + getWidth() / 2, getY() + 7, isSelected() ? 0xFFFFFFFF : 0xFFA0A0A0);
             }
         }, tab));
@@ -158,8 +157,8 @@ public class MidnightConfigScreen extends Screen {
 
     public void updateList() {
         this.list.clear();
-        instance.onTabInit(prevTab.getTabTitle().getContents() instanceof TranslatableContents translatable ?
-                translatable.getKey().substring(translatable.getKey().lastIndexOf('.') + 1) : prevTab.getTabTitle().toString(), list, this);
+        String prevTabKey = tabs.entrySet().stream().filter(e -> e.getValue() == prevTab).map(Map.Entry::getKey).findFirst().orElse("");
+        instance.onTabInit(prevTabKey.substring(prevTabKey.lastIndexOf('.') + 1), list, this);
         for (EntryInfo info : MidnightConfig.entries.values()) {
             info.updateConditions();
             if (!info.conditionsMet) {
@@ -268,9 +267,9 @@ public class MidnightConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        this.list.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        this.list.extractRenderState(context);
         if (tabs.size() < 2) context.centeredText(font, title, width / 2, 10, 0xFFFFFFFF);
     }
 }
