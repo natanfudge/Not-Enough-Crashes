@@ -56,7 +56,8 @@ dependencies {
 processResources {
     def resourceProperties = [
             version              : project.version,
-            minecraft_version    : libs.versions.minecraft.get(),
+            // loader normalizes e.g. 26.4-rc-1 to 26.4-rc.1, so match prereleases with a bare trailing dash
+            minecraft_version    : libs.versions.minecraft.get().replaceFirst(/-(snapshot|pre|rc)-\d+$/, '-'),
             fabric_loader_version: libs.versions.fabric.loader.get()
     ]
     inputs.properties resourceProperties

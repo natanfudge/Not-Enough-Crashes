@@ -6,7 +6,6 @@ import fudge.notenoughcrashes.gui.CrashScreen;
 import fudge.notenoughcrashes.patches.MinecraftClientAccess;
 import fudge.notenoughcrashes.patches.CrashReportResetter;
 import fudge.notenoughcrashes.stacktrace.CrashUtils;
-import fudge.notenoughcrashes.utils.GlUtil;
 import fudge.notenoughcrashes.utils.NecLocalization;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
@@ -42,7 +41,6 @@ public class InGameCatcher {
         KeyMapping.releaseAll();
         getClient().gui.setScreen(null);
         ((MinecraftClientAccess) getClient()).releaseCrashedFrame();
-        GlUtil.resetState();
         cleanupBeforeMinecraft();
         resetCriticalGameState();
     }

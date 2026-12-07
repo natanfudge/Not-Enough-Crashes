@@ -25,10 +25,10 @@ public final class MaintenanceDiagnostics {
         var level = server.overworld();
         var generator = level.getChunkSource().getGenerator();
         var random = level.getChunkSource().randomState();
-        server.getCommands().getDispatcher().register(Commands.literal("nec_test_command_error").executes(context -> {
+        // the server's command tree is immutable, so run the failing command through a standalone one
+        new Commands(dispatcher -> dispatcher.register(Commands.literal("nec_test_command_error").executes(context -> {
             throw new IllegalStateException("NEC diagnostic command failure");
-        }));
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "nec_test_command_error");
+        }))).performPrefixedCommand(server.createCommandSourceStack(), "nec_test_command_error");
         var missing = Identifier.fromNamespaceAndPath("nec_test", "missing");
         server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, missing));
         server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, missing));
@@ -52,7 +52,7 @@ public final class MaintenanceDiagnostics {
         expect("World generation structure", "NEC diagnostic structure failure", () ->
                 structure.generate(Holder.direct(structure), level.dimension(), server.registryAccess(), generator,
                         generator.getBiomeSource(), random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), random, server.getStructureTemplateManager(), 0,
-                        new ChunkPos(0, 0), 0, level, biome -> true));
+                        new ChunkPos(0, 0), level, biome -> true));
         for (boolean atEnd : new boolean[]{false, true}) {
             StructureProcessor processor = new StructureProcessor() {
                 public MapCodec<? extends StructureProcessor> codec() { return null; }

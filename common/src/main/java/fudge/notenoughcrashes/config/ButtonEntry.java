@@ -43,14 +43,14 @@ public class ButtonEntry extends ContainerObjectSelectionList.Entry<ButtonEntry>
         }
     }
 
-    public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
         buttons.forEach(b -> {
             b.setY(this.getY());
-            b.extractRenderState(context, mouseX, mouseY, tickDelta);
+            b.extractRenderState(context);
         });
         if (title != null) {
             title.setY(this.getY() + 5);
-            title.extractRenderState(context, mouseX, mouseY, tickDelta);
+            title.extractRenderState(context);
 
             if (info.entry != null && !this.buttons.isEmpty() && this.buttons.getFirst() instanceof AbstractWidget widget) {
                 int idMode = this.info.entry.idMode();
